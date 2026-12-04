@@ -1,0 +1,59 @@
+FITNESS COACH — HOW TO RUN IT (plain language)
+==============================================
+
+START
+  1. Double-click  Start-Coach.bat  (in this folder).
+  2. A browser page opens at  http://127.0.0.1:8123/planner.html
+     (If it doesn't open, type that address in Chrome or Edge yourself.)
+  3. Look at the small badge under the page title:
+       "AI on · gemma3:4b"   = the free AI on your laptop is working.
+       "AI off · basic mode" = the app still works with simple rules.
+                               Run Start-Coach.bat again, wait 20 seconds, then click the badge.
+  4. The first AI answer after starting can take a minute while the model loads.
+
+USE
+  Build your plan (8 short steps), then click "Open AI Coach" on the plan page.
+  Tabs: Tell me anything / Daily check-in / Dining hall / Photos.
+  Every tab also has "Copy to Claude" if you prefer your regular Claude chat.
+
+SHUT DOWN
+  Double-click  Stop-Coach.bat.  It stops the page server and the AI and frees the memory.
+  Then close the browser tab.
+
+SPEED (measured on this laptop, Gemma 3 4B warm): Tell me anything ~40 s, daily check-in ~15 s, dining hall menu ~60 s,
+  photo ~40 s. The very first answer after starting can take 1-2 minutes while the model loads into memory.
+  The model is split between your graphics card and CPU, which is why it is not instant.
+
+PRIVACY — what is true
+  * Start-Coach.bat turns off Ollama's cloud features and points its internet access at a dead end, because
+    on first launch Ollama tried to contact its own website (ollama.com). With the lockdown it makes ZERO
+    outside connections. (Downloading the model once, at install time, was the only time it used the internet.)
+  * The Ollama start-up shortcut was removed so it does not launch by itself; only Start-Coach.bat starts it.
+  * The page can only talk to the AI on THIS computer (address 127.0.0.1). The browser itself blocks
+    every other connection (a Content-Security-Policy is built into the page).
+  * The page server and the AI listen on 127.0.0.1 only, so other devices and the internet cannot reach them.
+  * No analytics, trackers, outside fonts or scripts.
+  * Photos are never saved. They live in memory until you delete them or close the tab.
+  * Your profile and check-ins are saved only inside your browser on this laptop (not in this OneDrive folder).
+    The "Delete all my data" button erases them.
+  * Data leaves the laptop ONLY if you press "Copy to Claude" and paste it somewhere yourself.
+
+SAMPLE DATA TO TEST WITH  (the page also has "Use sample" buttons)
+  Tell me anything:
+    I only work out at 6am. Barbell squats are non-negotiable. I want to be 185 lbs and look like a
+    bodybuilder. I'm a Notre Dame student and eat at the dining halls.
+  Daily check-in:
+    Exam week. Slept 4 hours, woke up at 11, skipped breakfast. Pretty stressed and tired, but my legs feel fine.
+  Dining hall menu: use the "Use sample menu" button, or paste any menu text.
+
+REMOVE THE AI LATER (only if you want to)
+  * Remove just the model:   open PowerShell and run   ollama rm gemma3:4b
+  * Remove the program:      Windows Settings -> Apps -> Installed apps -> Ollama -> Uninstall
+  * Delete leftovers:        C:\Users\<you>\.ollama   (models)    and    %LOCALAPPDATA%\Ollama   (logs)
+  * Also delete Start-Coach.bat / Stop-Coach.bat / coach-server.ps1 if you no longer want them.
+  Disk used by the AI: roughly 4 GB for the program and 3.4 GB for the Gemma 3 4B model.
+
+IF SOMETHING GOES WRONG
+  * "AI off" badge: run Stop-Coach.bat, then Start-Coach.bat, wait 20 s, click the badge.
+  * Page won't open: make sure nothing else uses port 8123; run Stop-Coach.bat and try again.
+  * AI is too slow: use "Copy to Claude" in that tab. The app keeps working either way.
