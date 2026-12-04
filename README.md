@@ -5,14 +5,13 @@ Answer 8 short questions and the app builds a complete, personalized **training 
 
 Built by **Kacper Szyller** (University of Notre Dame), designed and developed with AI coding tools (Claude, by Anthropic).
 
-▶️ **Try it live (basic mode, no install):** _link coming_
-▶️ **Demo video (full AI mode):** _link coming_
+▶️ **Try it live (basic mode, no install):** https://kszyller.github.io/szyller-ai-health-planner/
 
 ---
 
 ## ⚠️ About the live link: the AI coach isn't included online
 
-The full app's AI coach runs on a **local AI model (Google's Gemma 3 4B via Ollama) installed on the user's own computer**, a deliberate privacy choice, so no personal health data ever reaches a cloud service. A website can't include that model, so the **live link runs in "basic mode"**: the full plan builder and all the calculations work, but the AI coaching tabs don't. **Watch the demo video** to see the complete AI experience.
+The full app's AI coach runs on a **local AI model (Google's Gemma 3 4B via Ollama) installed on the user's own computer**, a deliberate privacy choice, so no personal health data ever reaches a cloud service. A website can't include that model, so the **live link runs in "basic mode"**: the full plan builder and all the calculations work, but the AI coaching tabs don't. To use the complete AI experience, run it locally (see below).
 
 ---
 
